@@ -1,0 +1,7 @@
+{
+  "brokers": ["http://broker1:9001", "http://broker2:9002", "http://broker3:9003"],
+  "topics": [
+    {"name":"orders", "partitions": 6, "replication": 2},
+    {"name":"events", "partitions": 4, "replication": 2}
+  ]
+}

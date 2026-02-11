@@ -1,0 +1,62 @@
+services:
+  controller:
+    image: golang:1.22
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: bash -lc "go run ./cmd/controller -addr 0.0.0.0:9100 -spec /app/cluster.json"
+    ports:
+      - "9100:9100"
+
+  broker1:
+    image: golang:1.22
+    working_dir: /app
+    environment:
+      - BROKER_ID=b1
+      - BROKER_ADDR=0.0.0.0:9001
+      - DATA_DIR=/data
+      - CONTROLLER=http://controller:9100
+    volumes:
+      - ./:/app
+      - broker1_data:/data
+    command: bash -lc "go run ./cmd/broker"
+    ports:
+      - "9001:9001"
+    depends_on: [controller]
+
+  broker2:
+    image: golang:1.22
+    working_dir: /app
+    environment:
+      - BROKER_ID=b2
+      - BROKER_ADDR=0.0.0.0:9002
+      - DATA_DIR=/data
+      - CONTROLLER=http://controller:9100
+    volumes:
+      - ./:/app
+      - broker2_data:/data
+    command: bash -lc "go run ./cmd/broker"
+    ports:
+      - "9002:9002"
+    depends_on: [controller]
+
+  broker3:
+    image: golang:1.22
+    working_dir: /app
+    environment:
+      - BROKER_ID=b3
+      - BROKER_ADDR=0.0.0.0:9003
+      - DATA_DIR=/data
+      - CONTROLLER=http://controller:9100
+    volumes:
+      - ./:/app
+      - broker3_data:/data
+    command: bash -lc "go run ./cmd/broker"
+    ports:
+      - "9003:9003"
+    depends_on: [controller]
+
+volumes:
+  broker1_data: {}
+  broker2_data: {}
+  broker3_data: {}
